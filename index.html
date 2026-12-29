@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ApplyKit - a tailored, sourced application kit for any job posting</title>
+<meta name="description" content="Paste a job posting, get a tailored cover note, resume order and screening answers where every line traces back to your own resume." />
+<link rel="stylesheet" href="assets/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2317191c'/><text x='50' y='68' font-size='54' font-family='Georgia,serif' fill='%23f7f4ee' text-anchor='middle'>A</text></svg>" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="mark">A</span>
+      <span class="brandtext">
+        <strong>ApplyKit</strong>
+        <em>a tailored kit for every posting, every line traced to your resume</em>
+      </span>
+    </div>
+    <div class="topbar-note">
+      Runs entirely in your browser. No account, no API key, nothing leaves the page.
+    </div>
+  </div>
+</header>
+
+<main class="wrap layout">
+
+  <aside class="rail">
+    <section class="panel">
+      <h2 class="panel-title"><span class="num">1</span> The posting</h2>
+      <p class="hint">Paste a job description, or load one of three real postings used in this demo.</p>
+      <div class="samples" id="samples"></div>
+      <textarea id="posting" spellcheck="false" placeholder="Paste the job description here, exactly as the company wrote it..."></textarea>
+      <div class="detected" id="detected"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title"><span class="num">2</span> Your standing answers
+        <button class="linkbtn" id="profile-toggle" type="button">hide</button>
+      </h2>
+      <p class="hint">These fill the screening questions a posting asks. Edit once, reused for every application. Saved in this browser only.</p>
+      <div id="profile-form" class="fields"></div>
+      <button class="ghostbtn" id="profile-reset" type="button">Reset to the demo profile</button>
+    </section>
+
+    <section class="panel panel-quiet">
+      <h3 class="mini-title">How it works</h3>
+      <ol class="how">
+        <li>Reads the posting into requirements, and marks which are must-haves.</li>
+        <li>Matches each requirement against resume lines, not against a vibe.</li>
+        <li>Builds the kit only from lines that matched, and names what did not.</li>
+      </ol>
+      <p class="hint">The engine is deterministic: same posting, same kit. No model is called, so it cannot invent a claim about you.</p>
+    </section>
+  </aside>
+
+  <section class="stage" id="stage" aria-live="polite"></section>
+
+</main>
+
+<footer class="wrap foot">
+  <div class="why">
+    <h2>Why this exists</h2>
+    <p>AI made applications cheap to send and expensive to read. The result is a flood of letters that sound the same and occasionally claim things the candidate cannot defend in the interview. ApplyKit takes the opposite bet: a kit built only from your own resume lines, with the gaps named instead of papered over.</p>
+    <div class="why-cols">
+      <div><strong>No model call.</strong> Deterministic and instant, so the same posting always produces the same kit, and nothing about you leaves the page.</div>
+      <div><strong>Every line has a source.</strong> Turn on <em>show sources</em> and each sentence carries the resume line it came from.</div>
+      <div><strong>Gaps are reported.</strong> A requirement with nothing behind it is named, not smoothed over with adjectives.</div>
+    </div>
+  </div>
+  <div class="foot-line">
+    <span>ApplyKit - built as a working MVP for the MySivi EIR assignment.</span>
+    <span class="dot">·</span>
+    <span>Demo resume: Y Adarsh Reddy, IIT Hyderabad 2026.</span>
+  </div>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

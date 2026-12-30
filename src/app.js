@@ -145,7 +145,7 @@ function renderProfileForm() {
 function renderDetected(kit) {
   const p = kit.posting;
   const bits = [];
-  bits.push(`<b>${esc(p.title)}</b> at <b>${esc(p.company)}</b>`);
+  bits.push(`<b>${esc(p.title)}</b>${p.company && p.company !== 'the company' ? ` at <b>${esc(p.company)}</b>` : ''}`);
   const counts = { must: 0, responsibility: 0, nice: 0 };
   for (const r of kit.matched) counts[r.bucket]++;
   const parts = [];
@@ -168,10 +168,11 @@ function renderHead(kit) {
   const f = kit.fit;
   const p = kit.posting;
   const link = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">original posting</a>` : '';
+  const named = p.company && p.company !== 'the company';
   return `
   <section class="kithead">
     <div>
-      <h1>${esc(p.title)} <span style="color:var(--muted);font-weight:400">at</span> ${esc(p.company)}</h1>
+      <h1>${esc(p.title)}${named ? ` <span style="color:var(--muted);font-weight:400">at</span> ${esc(p.company)}` : ''}</h1>
       <div class="sub">${[p.location, link].filter(Boolean).join(' · ')}</div>
     </div>
     <div class="score">
@@ -465,7 +466,11 @@ function downloadKit(kit) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `applykit-${kit.posting.company.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.md`;
+  const slug = (kit.posting.company === 'the company' ? kit.posting.title : kit.posting.company)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  a.download = `applykit-${slug}.md`;
   document.body.appendChild(a);
   a.click();
   a.remove();

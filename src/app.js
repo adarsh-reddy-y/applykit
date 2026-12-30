@@ -150,7 +150,7 @@ function renderDetected(kit) {
   for (const r of kit.matched) counts[r.bucket]++;
   const parts = [];
   if (counts.must) parts.push(`${counts.must} must-have${counts.must === 1 ? '' : 's'}`);
-  if (counts.responsibility) parts.push(`${counts.responsibility} responsibility${counts.responsibility === 1 ? '' : 's'}`);
+  if (counts.responsibility) parts.push(`${counts.responsibility} ${counts.responsibility === 1 ? 'responsibility' : 'responsibilities'}`);
   if (counts.nice) parts.push(`${counts.nice} nice-to-have${counts.nice === 1 ? '' : 's'}`);
   if (parts.length) bits.push(parts.join(', '));
   if (p.years) bits.push(`${p.years.min}-${p.years.max ?? '+'} years asked`);
@@ -489,10 +489,11 @@ function rebuild() {
     render();
     return;
   }
-  // A pasted posting has no metadata: keep whatever the sample set, unless the
-  // text no longer matches the sample.
-  let meta = state.meta;
-  if (meta && !state.text.includes(meta.title)) meta = null;
+  // Metadata belongs to a sample only while its exact text is in the box.
+  // Anything pasted or edited is parsed from its own words, so a stale company
+  // name can never leak into a different posting's kit.
+  const active = samples.find((s) => s.text.trim() === state.text.trim());
+  const meta = active ? { title: active.title, company: active.company, location: active.location, url: active.url } : null;
   state.kit = buildKit({
     postingText: state.text,
     meta: meta || {},
@@ -523,6 +524,12 @@ function init() {
   });
 
   $('#posting').addEventListener('input', scheduleRebuild);
+
+  // A phone screen should show the kit, not ten settings fields.
+  if (window.innerWidth < 720) {
+    $('#profile-form').style.display = 'none';
+    toggle.textContent = 'show';
+  }
 
   // Start on the first real posting so the page is never empty for a reviewer.
   const first = samples[0];

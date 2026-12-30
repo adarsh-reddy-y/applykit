@@ -27,7 +27,7 @@
 
 <main class="wrap layout">
 
-  <aside class="rail">
+  <aside class="rail rail-top">
     <section class="panel">
       <h2 class="panel-title"><span class="num">1</span> The posting</h2>
       <p class="hint">Paste a job description, or load one of three real postings used in this demo.</p>
@@ -35,7 +35,11 @@
       <textarea id="posting" spellcheck="false" placeholder="Paste the job description here, exactly as the company wrote it..."></textarea>
       <div class="detected" id="detected"></div>
     </section>
+  </aside>
 
+  <section class="stage" id="stage" aria-live="polite"></section>
+
+  <aside class="rail rail-bottom">
     <section class="panel">
       <h2 class="panel-title"><span class="num">2</span> Your standing answers
         <button class="linkbtn" id="profile-toggle" type="button">hide</button>
@@ -55,8 +59,6 @@
       <p class="hint">The engine is deterministic: same posting, same kit. No model is called, so it cannot invent a claim about you.</p>
     </section>
   </aside>
-
-  <section class="stage" id="stage" aria-live="polite"></section>
 
 </main>
 
